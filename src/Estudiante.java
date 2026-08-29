@@ -81,24 +81,165 @@ public class Estudiante {
         return creditosAprobados;
     }
 
-    /* El métod setters es e que nos permite obtener los datos, tambien es public, su tipo de retorno 
-    es void, el nombre es setName(), recibimos el (String name) que es el dato que recibimos
-    para el seter */
+    /*
+     * El métod setters es e que nos permite obtener los datos, tambien es public,
+     * su tipo de retorno
+     * es void, el nombre es setName(), recibimos el (String name) que es el dato
+     * que recibimos
+     * para el seter
+     */
 
-    public void setName(String name){
-        // Validaciones con if-else, 
-        /* 
-        
-        
-        
-        
-        */
-        if (name!= null && !name.trim().isEmpty()) {
-            this.name = name; 
+    public void setName(String name) {
+        // Validaciones con if-else,
+        /*
+         * Ambos son metodos: trim().isEmpty()
+         * trim() = elimina los espacios al principio y al final de la cadena de texto
+         * ingresada,
+         * .isEmpty() = revisa que no este vaío el contenido que ingresó.
+         * 
+         * Esta linea dice: if (name!= null && !name.trim().isEmpty())
+         * 
+         * si el nombre es diferente de null (nulo (aunque hayan espacios)), y el nombre
+         * que está
+         * ingresando es diferente a que solamente este ingresando espacios .trim() y
+         * que este vació,
+         * entonces retornalo. Es decir que this.name = name; este nombre anterior,
+         * entonces ahora va a tener
+         * el nuevo nombre que está ingresando.
+         * Si no se cumple, arroja error.
+         * 
+         * el get es solo para dejar ver, el set es para editar la info alojada.
+         */
+
+        if (name != null && !name.trim().isEmpty()) {
+            this.name = name;
         } else {
             System.out.println("Error, el nombre no puede estar vacío.");
         }
 
+    }
+
+    public void setEdad(int edad) {
+        if (edad >= 15 && edad <= 110) {
+            this.edad = edad;
+
+        } else {
+            System.out.println("Error, edad inválida. Debe estar entre 15 y 110 años.");
+        }
+    }
+
+    public void setAverage(double average) {
+        // validación
+        if (average >= 0.0 && average <= 5.0) {
+            this.average = average;
+
+            actualizarEstadoPorPromedio();
+        } else {
+            System.out.println("Error, promedio inválido.");
+        }
+    }
+
+    public void setEstado(String estado) {
+        switch (estado) {
+            case "Activo":
+            case "Inactivo":
+            case "Graduado":
+                this.estado = estado;
+                break;
+
+            default:
+                System.out.println("Error, estado no válido. ");
+                break;
+        }
+    }
+
+    // Actualizar los créditos aprobados.
+    public void setCreditosAprobados(int creditosAprobados) {
+
+        // Validación con ternario.
+        this.creditosAprobados = (creditosAprobados >= 0 ? creditosAprobados : 0);
+
+    }
+
+    private void actualizarEstadoPorPromedio() {
+        if (this.average >= 3.0) {
+            this.estado = "Activo";
+
+        } else if (this.average >= 2.0) {
+            System.out.println("Advertencia: promedio bajo.");
+
+        } else {
+            this.estado = "Inactivo";
+            System.out.println("Estudiante en riesgo académico.");
+        }
+
+    }
+
+    public String obtenerCalificación() {
+        String calificacion;
+        int promedioEntero = (int) this.average;
+
+        switch (promedioEntero) {
+            case 5:
+                calificacion = "Excelente";
+
+                break;
+            case 4:
+                calificacion = "Sobresaliente";
+                break;
+
+            case 3:
+                calificacion = "Aceptable";
+                break;
+            case 2:
+                calificacion = "Insificiente";
+                break;
+
+            default:
+                calificacion = "deficiente";
+
+        }
+
+        return calificacion;
+    }
+
+    // Metodo para confirmar si una persona esta o no aprobada.
+
+    public boolean estaAprobado() {
+        return (this.average >= 3.0) ? true : false;
+    }
+
+    public String obtenerEstadoAcademico() {
+        return (this.average >= 3.0) ? "Aprobado" : "Reprobado";
+    }
+
+    // Metodo para calcular si se gradua o no.
+    public boolean puedeGraduarse() {
+        return (this.creditosAprobados >= 160 && this.average >= 3.0) ? true : false;
+    }
+
+    /*
+     * @Override
+     * public String toString() {
+     * return "Estudiante [name=" + name + ", edad=" + edad + ", average=" + average
+     * + ", estado=" + estado
+     * + ", creditosAprobados=" + creditosAprobados + "]";
+     * }
+     */
+
+    // Metodo para mostrar información, para que se vea mas detallado, con mas
+    // exactitud.
+
+    public void mostrarInformacion() {
+        System.out.println("          Información del estudiante.          ");
+        System.out.println("Nombre: " + this.name);
+        System.out.println("Edad: " + this.edad);
+        System.out.println("Promedio: " + this.average);
+        System.out.println("Estado: " + this.estado);
+        System.out.println("Créditos aprobados: " + this.creditosAprobados);
+        System.out.println("Calificación: " + obtenerCalificación());
+        System.out.println("Estado Académico: " + obtenerEstadoAcademico());
+        System.out.println("Puede graduarse: " + (puedeGraduarse() ? "si" : "no"));
 
     }
 
